@@ -4,21 +4,22 @@
 
 <sub>Fictional portfolio simulation · Network security investigation · Severity: High (simulated)</sub>
 
-> **Disclaimer:** This case is entirely fictional. All systems, events, users, and indicators are synthetic. IP addresses are reserved documentation ranges under RFC 5737; domains use reserved example domains. No real organization, victim, attacker, or data transfer is represented.
+> **Disclaimer:** This case is entirely fictional and uses `rolexbooth.com` as a simulated target organization environment. All systems, events, users, and indicators are synthetic and do not represent a real incident at `rolexbooth.com`. IP addresses are reserved documentation ranges under RFC 5737; simulated external egress domains use reserved example domains. No real organization, victim, attacker, or data transfer is represented.
 
 ## 1. Executive summary
 
-A fictional SOC detects unusual outbound traffic from an internal application server to an unfamiliar external destination. Network telemetry shows repeated outbound connections and a transfer-volume increase outside the server's normal operating profile. Authentication records also show an unusual administrative logon to the same host before the outbound activity.
+A fictional SOC monitoring `rolexbooth.com` detects unusual outbound traffic from an internal application server (`APP-SRV-03`) to an unfamiliar external destination. Network telemetry shows repeated outbound connections and a transfer-volume increase outside the server's normal operating profile. Authentication records also show an unusual administrative logon to the same host before the outbound activity.
 
-The investigation correlates firewall, DNS, proxy, identity, and server telemetry to assess whether the activity represents unauthorized access and possible data movement. The simulated records support suspicious access and anomalous egress. They do **not**, by themselves, prove that sensitive data was successfully exfiltrated. The content and business sensitivity of any transferred bytes remain unverified.
+The investigation correlates firewall, DNS, proxy, identity, and server telemetry to assess whether the activity represents unauthorized access and possible data movement within the simulated `rolexbooth.com` environment. The simulated records support suspicious access and anomalous egress. They do **not**, by themselves, prove that sensitive data was successfully exfiltrated. The content and business sensitivity of any transferred bytes remain unverified.
 
-**Severity rationale:** High, because an application server and potentially sensitive outbound communications are involved.
+**Severity rationale:** High, because a `rolexbooth.com` application server and potentially sensitive outbound communications are involved.
 
 ## 2. Scope and objectives
 
 **In-scope assets**
-- Fictional application server: `APP-SRV-03`
-- Fictional administrator identity: `svc-maint@example.com`
+- Simulated target domain: `rolexbooth.com`
+- Fictional application server: `APP-SRV-03` (`rolexbooth.com` environment)
+- Fictional administrator identity: `svc-maint@rolexbooth.com`
 - Perimeter firewall, DNS resolver, web proxy, and network-flow telemetry
 - Relevant server authentication and application logs
 
@@ -35,9 +36,9 @@ The diagram illustrates the fictional environment and observed investigative pat
 
 ```mermaid
 flowchart LR
-    U["Fictional administrator identity"] -->|"Unusual logon event"| A["APP-SRV-03"]
+    U["Fictional administrator identity<br/>(svc-maint@rolexbooth.com)"] -->|"Unusual logon event"| A["APP-SRV-03<br/>(rolexbooth.com)"]
     A -->|"DNS lookup"| D["Internal DNS resolver"]
-    D -->|"Example destination resolved"| X["203.0.113.45<br/>Documentation-only IP"]
+    D -->|"External example destination resolved"| X["203.0.113.45<br/>Documentation-only IP"]
     A -->|"Repeated outbound sessions<br/>and anomalous volume"| F["Perimeter firewall / proxy"]
     F --> X
     A -->|"Application and host logs"| S["SOC evidence collection"]
@@ -51,12 +52,12 @@ All times are illustrative UTC.
 
 | Time (UTC) | Event | Assessment |
 |---|---|---|
-| 14:02 | Administrative logon to `APP-SRV-03` from an unusual internal source | Identity/server logs; observed |
+| 14:02 | Administrative logon to `APP-SRV-03` (`rolexbooth.com`) from an unusual internal source | Identity/server logs; observed |
 | 14:08 | Server queries `updates-check.example.net` | DNS log; observed |
 | 14:09 | Firewall records outbound connection to `203.0.113.45` | Network flow; observed |
 | 14:12 | Repeated outbound sessions begin | Flow telemetry; observed |
 | 14:18 | Outbound byte count exceeds the server's simulated baseline | Anomaly; observed |
-| 14:24 | Proxy records a request to the example domain | Proxy metadata; observed |
+| 14:24 | Proxy records a request to the external example domain | Proxy metadata; observed |
 | 14:31 | SOC blocks the destination in the simulation and restricts server egress | Response action |
 | 14:40 | Server access is limited to approved management paths | Response action |
 | 15:05 | Host, identity, DNS, and firewall evidence preservation begins | Investigation action |
@@ -89,9 +90,10 @@ A high outbound byte count is evidence of network transfer volume, not proof of 
 
 | Type | Value | Context |
 |---|---|---|
-| Internal host | `APP-SRV-03` | Fictional application server |
-| Account | `svc-maint@example.com` | Fictional administrative/service identity |
-| Domain | `updates-check.example.net` | Reserved example domain |
+| Target domain | `rolexbooth.com` | Simulated target organization domain |
+| Internal host | `APP-SRV-03` | Fictional application server (`rolexbooth.com`) |
+| Account | `svc-maint@rolexbooth.com` | Fictional administrative/service identity (`rolexbooth.com`) |
+| Domain (egress) | `updates-check.example.net` | Reserved external example domain |
 | IPv4 | `203.0.113.45` | Documentation-only destination |
 | Protocol | `TCP` | Simulated outbound sessions |
 | Port | `443` | Encrypted web traffic; content not visible from flow metadata alone |
@@ -101,8 +103,8 @@ These are training indicators only. Do not block or investigate them as live mal
 ## 7. Analysis and findings
 
 ### Observed in the simulation
-- An unusual administrative logon occurred on `APP-SRV-03`.
-- The server queried a reserved example domain shortly afterward.
+- An unusual administrative logon occurred on `APP-SRV-03` within the simulated `rolexbooth.com` environment.
+- The server queried a reserved external example domain shortly afterward.
 - Firewall and proxy telemetry recorded outbound sessions to the documentation-only destination.
 - The aggregate outbound byte count exceeded the fictional baseline.
 - The timing links the server activity and network anomaly closely enough to justify a coordinated investigation.

@@ -4,22 +4,23 @@
 
 <sub>Fictional portfolio simulation · SOC investigation · Severity: High (simulated)</sub>
 
-> **Disclaimer:** This is a fictional training scenario. All entities, accounts, events, timestamps, and indicators are synthetic. IP addresses are from RFC 5737 documentation ranges; domains are reserved examples. Any hash value would be a placeholder, not a valid IoC.
+> **Disclaimer:** This is a fictional training scenario using `phenomtoursandtravel.net` as a simulated target organization environment. All entities, accounts, events, timestamps, and indicators are synthetic and do not represent a real incident at `phenomtoursandtravel.net`. IP addresses are from RFC 5737 documentation ranges; simulated external lure domains use reserved example domains. Any hash value would be a placeholder, not a valid IoC.
 
 ## 1. Executive summary
 
-A simulated employee reports receiving a convincing credential-harvesting email and subsequently noticing an unfamiliar sign-in notification. The SOC correlates the email artifact with identity-provider sign-in records and endpoint browser activity. The simulated evidence supports that the user interacted with a phishing link and that a suspicious authentication session was established from an unfamiliar source address.
+A simulated employee at `phenomtoursandtravel.net` reports receiving a convincing credential-harvesting email and subsequently noticing an unfamiliar sign-in notification. The SOC correlates the email artifact with identity-provider sign-in records and endpoint browser activity. The simulated evidence supports that the user interacted with a phishing link and that a suspicious authentication session was established from an unfamiliar source address.
 
 The investigation treats the account compromise as **confirmed within the simulation**, while the extent of mailbox access, message collection, and downstream access remains subject to the evidence available. No evidence in this scenario establishes that sensitive files were downloaded or that the activity was attributable to a specific threat actor.
 
-**Severity rationale:** High, because a valid user identity appears to have been compromised and could provide access to internal resources.
+**Severity rationale:** High, because a valid user identity for `phenomtoursandtravel.net` appears to have been compromised and could provide access to internal resources.
 
 ## 2. Incident scope and objectives
 
 **In-scope assets**
-- One fictional employee identity: `alex.morgan@example.com`
+- Simulated target domain: `phenomtoursandtravel.net`
+- One fictional employee identity: `alex.morgan@phenomtoursandtravel.net`
 - One managed workstation: `WS-014`
-- Corporate email and identity-provider audit records
+- Corporate email and identity-provider audit records for `phenomtoursandtravel.net`
 - Browser history and endpoint security telemetry relevant to the reported time window
 
 **Objectives**
@@ -37,10 +38,10 @@ All times are illustrative UTC timestamps.
 
 | Time (UTC) | Event | Assessment |
 |---|---|---|
-| 08:42 | Employee receives an unexpected document-sharing notification | Reported / email artifact |
+| 08:42 | Employee at `phenomtoursandtravel.net` receives an unexpected document-sharing notification | Reported / email artifact |
 | 08:47 | Message link redirects to `https://login-check.example.com/` | Suspicious URL observed |
-| 08:49 | Browser telemetry records navigation to the example domain | Interaction observed |
-| 08:51 | Identity logs record a successful sign-in from `198.51.100.24` | Suspicious authentication |
+| 08:49 | Browser telemetry records navigation to the external lure domain | Interaction observed |
+| 08:51 | Identity logs record a successful sign-in for `alex.morgan@phenomtoursandtravel.net` from `198.51.100.24` | Suspicious authentication |
 | 08:54 | New session token issued for the account | Session activity observed |
 | 09:06 | User reports an unfamiliar sign-in notification | User report |
 | 09:12 | SOC disables active sessions and begins account containment | Response action |
@@ -73,18 +74,19 @@ A production investigation should record collector identity, acquisition method,
 | Type | Value | Context |
 |---|---|---|
 | URL | `https://login-check.example.com/` | Simulated credential-harvesting landing page |
-| Domain | `login-check.example.com` | Reserved example domain |
+| Domain (lure) | `login-check.example.com` | Reserved example domain |
+| Domain (target) | `phenomtoursandtravel.net` | Simulated target organization domain |
 | IPv4 | `198.51.100.24` | Documentation-only source address |
 | Email subject | `Shared document requires verification` | Synthetic lure subject |
-| Account | `alex.morgan@example.com` | Fictional identity |
+| Account | `alex.morgan@phenomtoursandtravel.net` | Fictional identity (`phenomtoursandtravel.net`) |
 
 **Hash note:** No real malware or message hash is supplied. Any hash placeholder added to a training dataset must be labelled non-operational and must not be ingested as a threat indicator.
 
 ## 6. Analysis and findings
 
 ### Confirmed within the simulation
-- A suspicious email was delivered to the fictional user.
-- The message contained a link to a reserved example domain.
+- A suspicious email was delivered to the fictional `phenomtoursandtravel.net` user.
+- The message contained a link to a reserved external example domain.
 - Browser telemetry records navigation to that domain.
 - Identity logs record a successful sign-in from a documentation-only IP address that is unfamiliar in the scenario.
 - The user reported an unexpected sign-in notification.

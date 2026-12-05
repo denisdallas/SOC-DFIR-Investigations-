@@ -2,15 +2,15 @@
 
 A portfolio of structured, fictional security-incident investigations demonstrating Security Operations Center (SOC), incident response, and digital forensics workflows.
 
-> **Portfolio disclaimer:** Every incident in this repository is a fictional simulation created for educational and portfolio demonstration purposes. These reports do not describe real organizations, victims, investigations, or threat actors. Indicators of compromise (IoCs), timestamps, hostnames, and event details are synthetic. IP addresses use documentation-only ranges and domains use reserved example domains. Placeholder hashes are not valid threat intelligence and must not be used for blocking or detection.
+> **Portfolio disclaimer:** Every incident in this repository is a fictional simulation created for educational and portfolio demonstration purposes. Incidents 01 and 03 center on `phenomtoursandtravel.net` and `rolexbooth.com` as simulated target organization environments; they do not describe real breaches, real investigations, or actual threat actors. Indicators of compromise (IoCs), timestamps, hostnames, and event details are synthetic. IP addresses use documentation-only ranges and simulated external lure/egress domains use reserved example domains. Placeholder hashes are not valid threat intelligence and must not be used for blocking or detection.
 
 ## Case studies
 
 | # | Investigation | Focus areas | Report |
 |---|---|---|---|
-| 01 | Phishing and Account Compromise | Email analysis, identity logs, account takeover, persistence review, containment | [Read report](incidents/01-phishing-account-compromise.md) |
+| 01 | Phishing and Account Compromise (`phenomtoursandtravel.net`) | Email analysis, identity logs, account takeover, persistence review, containment | [Read report](incidents/01-phishing-account-compromise.md) |
 | 02 | Ransomware Incident and Digital Forensics | Endpoint triage, execution chain, host forensics, impact assessment, recovery | [Read report](incidents/02-ransomware-investigation.md) |
-| 03 | Network Intrusion and Simulated Data Exfiltration | Network telemetry, lateral movement hypotheses, egress analysis, data exposure assessment | [Read report](incidents/03-network-intrusion-data-exfiltration.md) |
+| 03 | Network Intrusion and Simulated Data Exfiltration (`rolexbooth.com`) | Network telemetry, lateral movement hypotheses, egress analysis, data exposure assessment | [Read report](incidents/03-network-intrusion-data-exfiltration.md) |
 
 ## Investigation approach
 
@@ -36,7 +36,8 @@ Each case study follows a repeatable incident-response structure:
 ## Synthetic indicator conventions
 
 - Documentation IP ranges: `192.0.2.0/24`, `198.51.100.0/24`, and `203.0.113.0/24` (RFC 5737 TEST-NET).
-- Example domains: `example.com`, `example.net`, and `example.org`.
+- Simulated target organization domains: `phenomtoursandtravel.net` (Incident 01) and `rolexbooth.com` (Incident 03).
+- Simulated external lure/egress example domains: `example.com`, `example.net`, and `example.org`.
 - Hash values, where shown, are clearly marked placeholders and are not usable indicators.
 - All usernames, organizations, devices, and event records are fictional.
 
