@@ -1,98 +1,77 @@
-# SOC & Digital Forensics and Incident Response Investigations
+# SOC & Digital Forensics and Incident Response Research
 
-A portfolio of structured, fictional security-incident investigations demonstrating Security Operations Center (SOC), incident response, and digital forensics workflows.
+A defensive security research portfolio by Denis Dallas. This repository combines **public-source security-context assessments** for two named organisations with clearly labelled synthetic incident-response exercises.
 
-> **Portfolio disclaimer:** Every incident in this repository is a fictional simulation created for educational and portfolio demonstration purposes. Incidents 01 and 03 center on `phenomtoursandtravel.net` and `rolexbooth.com` as simulated target organization environments; they do not describe real breaches, real investigations, or actual threat actors. Indicators of compromise (IoCs), timestamps, hostnames, and event details are synthetic. IP addresses use documentation-only ranges and simulated external lure/egress domains use reserved example domains. Placeholder hashes are not valid threat intelligence and must not be used for blocking or detection.
+The named organisations are real research subjects used with permission: [Phenom Tours & Travel](https://phenomtoursandtravel.net/) and [Rolex Booth](https://rolexbooth.com/). The public-source assessments document only what was visible in cited sources at the time of review. They do **not** claim that either organisation suffered a breach, phishing incident, intrusion, ransomware event, or data exfiltration.
 
-## Case studies
+## Public-source organisation assessments
 
-| # | Investigation | Focus areas | Report |
+| Organisation | Research focus | Report |
+|---|---|---|
+| Phenom Tours & Travel | Public business footprint, website enquiry channel, published contact details, and defensive control considerations | [Read assessment](assessments/01-phenom-tours-public-footprint.md) |
+| Rolex Booth | Public business footprint, website and mobile ordering presence, app-store privacy disclosures, and defensive control considerations | [Read assessment](assessments/02-rolex-booth-public-footprint.md) |
+
+These are limited, passive public-source reviews. They are not penetration tests, vulnerability scans, compliance audits, or incident investigations. No authentication testing, account enumeration, form submission, scanning, exploitation, or access to non-public systems was performed. No security weakness is asserted unless supported by an identified observation and evidence.
+
+## Synthetic incident-response exercises
+
+The following scenarios remain fictional training exercises. They use the named organisations only as contextualised exercise environments; **they are not reports of real incidents**.
+
+| # | Exercise | Focus areas | Report |
 |---|---|---|---|
-| 01 | Phishing and Account Compromise (`phenomtoursandtravel.net`) | Email analysis, identity logs, account takeover, persistence review, containment | [Read report](incidents/01-phishing-account-compromise.md) |
-| 02 | Ransomware Incident and Digital Forensics | Endpoint triage, execution chain, host forensics, impact assessment, recovery | [Read report](incidents/02-ransomware-investigation.md) |
-| 03 | Network Intrusion and Simulated Data Exfiltration (`rolexbooth.com`) | Network telemetry, lateral movement hypotheses, egress analysis, data exposure assessment | [Read report](incidents/03-network-intrusion-data-exfiltration.md) |
+| 01 | Phishing and Account Compromise | Email analysis, identity logs, account takeover, persistence review, containment | [Read exercise](incidents/01-phishing-account-compromise.md) |
+| 02 | Ransomware and Digital Forensics | Endpoint triage, execution chain, host forensics, impact assessment, recovery | [Read exercise](incidents/02-ransomware-investigation.md) |
+| 03 | Network Intrusion and Possible Data Movement | Network telemetry, authentication context, egress analysis, evidence gaps | [Read exercise](incidents/03-network-intrusion-data-exfiltration.md) |
 
-## Investigation approach
+All usernames, hosts, event records, timelines, IP addresses, external domains and indicators in these exercises are synthetic. Documentation-only IP ranges and reserved example domains are used. The exercise data is not real telemetry, and its indicators must not be used as live threat intelligence.
 
-Each case study follows a repeatable incident-response structure:
+## Investigation and evidence principles
 
-1. **Triage and scope** — establish the reported alert, affected assets, business impact, and investigation boundaries.
-2. **Evidence preservation** — identify relevant logs and artifacts, preserve originals, record collection details, and maintain chain-of-custody discipline.
-3. **Analysis** — correlate endpoint, identity, email, and network telemetry; distinguish directly observed facts from hypotheses.
-4. **Assessment** — document timeline, severity, confidence, IoCs, and MITRE ATT&CK technique mapping.
-5. **Response** — recommend containment, eradication, recovery, and validation actions.
-6. **Lessons learned** — prioritize preventive and detective controls and identify remaining evidence gaps.
+1. Define scope, authority, objectives, exclusions and stopping conditions before collection.
+2. Preserve original evidence and record source, collector, acquisition time, method and integrity checks.
+3. Normalize timestamps to UTC while retaining original timezone context.
+4. Correlate independent sources before drawing conclusions.
+5. Separate observed facts, reported information, inferences, assumptions and unknowns.
+6. Distinguish attempted activity, confirmed access, execution, impact and data transfer.
+7. Minimise personal data and redact information that is not necessary to the defensive decision.
+8. Avoid threat-actor attribution unless reliable evidence supports it.
 
-## Evidence-handling principles
+## Evidence pack and tooling
 
-- Preserve source evidence and work from verified copies.
-- Record acquisition time, source, collector, method, and integrity checks.
-- Normalize timestamps to UTC while retaining original timestamps and timezone context where available.
-- Correlate independent telemetry before drawing conclusions.
-- Label assumptions, unverified leads, and evidence gaps explicitly.
-- Avoid attribution unless supported by reliable evidence.
-- Distinguish attempted activity, confirmed access, confirmed execution, and confirmed data transfer.
+- [Evidence pack](evidence/README.md) — synthetic normalized event data and its limitations.
+- [Investigation queries](queries/README.md) — defensive query examples.
+- [Detection example](detections/incident-02-encoded-powershell.yml) — a lab-oriented Sigma example.
+- [Timeline renderer](scripts/summarize_case.py) — render a synthetic case timeline.
 
-## Synthetic indicator conventions
-
-- Documentation IP ranges: `192.0.2.0/24`, `198.51.100.0/24`, and `203.0.113.0/24` (RFC 5737 TEST-NET).
-- Simulated target organization domains: `phenomtoursandtravel.net` (Incident 01) and `rolexbooth.com` (Incident 03).
-- Simulated external lure/egress example domains: `example.com`, `example.net`, and `example.org`.
-- Hash values, where shown, are clearly marked placeholders and are not usable indicators.
-- All usernames, organizations, devices, and event records are fictional.
-
-## MITRE ATT&CK
-
-Technique references are included to demonstrate structured behavioral mapping. A mapping indicates that the simulated behavior is consistent with a technique; it is not proof that a real adversary used it. See [MITRE ATT&CK](https://attack.mitre.org/).
-
-## Repository structure
-
-~~~text
-SOC-DFIR-Investigations-/
-├── .github/workflows/evidence-pack.yml
-├── LICENSE
-├── LICENSE-CC-BY-4.0
-├── LICENSE-MIT
-├── README.md
-├── detections/incident-02-encoded-powershell.yml
-├── evidence/
-│   ├── README.md
-│   └── events.csv
-├── incidents/
-│   ├── 01-phishing-account-compromise.md
-│   ├── 02-ransomware-investigation.md
-│   └── 03-network-intrusion-data-exfiltration.md
-├── queries/README.md
-├── scripts/summarize_case.py
-└── tests/test_evidence_pack.py
-~~~
-
-## Licensing and reuse
-
-This repository separates code from portfolio content:
-
-- **MIT** applies to the workflow, detection rule, timeline renderer, regression tests, and Kusto/Splunk query code. See [LICENSE-MIT](LICENSE-MIT).
-- **CC BY 4.0** applies to this README, the incident reports, the evidence guide and synthetic event dataset, and explanatory prose in the query guide. See [LICENSE-CC-BY-4.0](LICENSE-CC-BY-4.0).
-- For CC BY 4.0 reuse, credit **Denis Dallas, SOC & DFIR Investigations**, link to the repository and license, and indicate changes.
-
-## Scope and responsible use
-
-These are defensive, educational case studies. They focus on detection, investigation, evidence handling, containment, and recovery. Synthetic indicators must not be treated as live threat intelligence. No real personal data, credentials, malware samples, or victim information are included.
-
-## Author
-
-**Denis Dallas**  
-GitHub: [@denisdallas](https://github.com/denisdallas)
-
-
-## Reproduce a case timeline
-
-From the repository root, render the synthetic timeline for any case:
+Run a case timeline:
 
 ~~~sh
 python scripts/summarize_case.py INC-01
 ~~~
 
-Use `INC-02` or `INC-03` for the other scenarios. The command uses only the Python standard library and prints the fictional events, sources, and assessment labels. Run `python -m unittest discover -s tests -v` for regression checks on the dataset and renderer; GitHub Actions runs those checks and renders all three cases.
+Use `INC-02` or `INC-03` for the other exercises. Run regression checks:
 
-Explore the [evidence pack](evidence/README.md), [investigation queries](queries/README.md), and [defensive Sigma example](detections/incident-02-encoded-powershell.yml). The dataset is a readable summary of the published timelines, not raw telemetry or real incident evidence.
+~~~sh
+python -m unittest discover -s tests -v
+~~~
+
+GitHub Actions runs the evidence-pack checks and renders the three synthetic exercises.
+
+## Licensing
+
+This repository separates code from portfolio content:
+
+- **MIT** applies to the workflow, detection rule, timeline renderer, regression tests and query code. See [LICENSE-MIT](LICENSE-MIT).
+- **CC BY 4.0** applies to this README, public-source assessment prose authored for this repository, synthetic incident reports, evidence guide, synthetic event dataset and explanatory prose in the query guide. See [LICENSE-CC-BY-4.0](LICENSE-CC-BY-4.0).
+- For CC BY 4.0 reuse, credit **Denis Dallas, SOC & DFIR Research**, link to the repository and license, and indicate changes.
+
+Third-party websites, logos, trademarks, app-store content and source material remain the property of their respective owners. Their inclusion as research references does not imply endorsement.
+
+## Responsible use and limitations
+
+This is defensive and educational research. Public-source observations are time-bound and may change. The assessments do not establish the security posture of internal systems, cloud tenants, employee accounts, vendors or mobile-app backends. Synthetic indicators are not live threat intelligence. No real personal data, credentials, malware samples or victim records are included.
+
+## Author
+
+**Denis Dallas**  
+GitHub: [@denisdallas](https://github.com/denisdallas)
