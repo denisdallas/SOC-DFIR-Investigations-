@@ -18,7 +18,7 @@ The investigation treats the account compromise as **confirmed within the simula
 
 **In-scope assets**
 - Simulated target domain: `phenomtoursandtravel.net`
-- One fictional employee identity: `alex.morgan@phenomtoursandtravel.net`
+- One fictional employee identity: `alex.morgan@example.com`
 - One managed workstation: `WS-014`
 - Corporate email and identity-provider audit records for `phenomtoursandtravel.net`
 - Browser history and endpoint security telemetry relevant to the reported time window
@@ -41,7 +41,7 @@ All times are illustrative UTC timestamps.
 | 08:42 | Employee at `phenomtoursandtravel.net` receives an unexpected document-sharing notification | Reported / email artifact |
 | 08:47 | Message link redirects to `https://login-check.example.com/` | Suspicious URL observed |
 | 08:49 | Browser telemetry records navigation to the external lure domain | Interaction observed |
-| 08:51 | Identity logs record a successful sign-in for `alex.morgan@phenomtoursandtravel.net` from `198.51.100.24` | Suspicious authentication |
+| 08:51 | Identity logs record a successful sign-in for `alex.morgan@example.com` from `198.51.100.24` | Suspicious authentication |
 | 08:54 | New session token issued for the account | Session activity observed |
 | 09:06 | User reports an unfamiliar sign-in notification | User report |
 | 09:12 | SOC disables active sessions and begins account containment | Response action |
@@ -78,7 +78,7 @@ A production investigation should record collector identity, acquisition method,
 | Domain (target) | `phenomtoursandtravel.net` | Simulated target organization domain |
 | IPv4 | `198.51.100.24` | Documentation-only source address |
 | Email subject | `Shared document requires verification` | Synthetic lure subject |
-| Account | `alex.morgan@phenomtoursandtravel.net` | Fictional identity (`phenomtoursandtravel.net`) |
+| Account | `alex.morgan@example.com` | Fictional identity (`phenomtoursandtravel.net`) |
 
 **Hash note:** No real malware or message hash is supplied. Any hash placeholder added to a training dataset must be labelled non-operational and must not be ingested as a threat indicator.
 
