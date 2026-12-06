@@ -7,7 +7,7 @@
 
 ## 1. Executive summary
 
-Rolex Booth is publicly represented as a food and hospitality business in Mbarara, Uganda. Its public digital footprint includes the `rolexbooth.com` website, a mobile ordering application listed on Google Play and published customer-support information.
+Rolex Booth is publicly represented as a food and hospitality business in Mbarara, Uganda. Its public digital footprint includes the `rolexbooth.com` website, a mobile ordering application listed on Google Play and published customer-support information. A third-party public venue listing also associates the business with Mbarara; that location detail is contextual and is not treated as a verified statement from the business owner.
 
 The Google Play listing describes the app as a food-ordering and delivery application. Its developer-provided Data safety section displays statements about location and personal information sharing, data collection, encryption in transit and deletion requests. These disclosures should be checked and reconciled by the app owner and developer against the app's actual data flows and current privacy notice. This report does not independently verify those claims.
 
@@ -38,6 +38,7 @@ No app was installed and no order or customer-support request was submitted.
 | RB-OS-02 | A Google Play listing describes the Rolex Booth app as a food and delivery application for viewing and ordering from the business menu. | [Google Play listing](https://play.google.com/store/apps/details?id=com.rolexbooth.user) | High confidence that the listing describes this functionality; app behavior was not tested. |
 | RB-OS-03 | The Google Play listing publishes a support email and phone contact for the app. | [Google Play listing](https://play.google.com/store/apps/details?id=com.rolexbooth.user) | High confidence that these are the published listing details; ownership and current routing were not independently verified. |
 | RB-OS-04 | The listing's developer-provided Data safety panel displays that location and personal information may be shared with third parties, while also displaying a “no data collected” declaration; it additionally displays encryption-in-transit and deletion-request statements. The apparent inconsistency is in the developer-provided disclosure and should be clarified by the developer, not interpreted as proof of collection or sharing. | [Google Play listing](https://play.google.com/store/apps/details?id=com.rolexbooth.user) | High confidence that these statements are displayed; the apparent tension requires clarification from the app owner/developer. The declarations are not an independent technical audit. |
+| RB-OS-05 | A third-party venue directory identifies Rolex Booth as a food venue in Mbarara and links to `rolexbooth.com`. | [NovoVibe venue listing](https://novovibe.com/en/uganda/mbarara/lunch-and-dinner/rolex-booth) | Medium confidence as third-party context; not an official statement and not independently confirmed with the business. |
 
 ## 4. Exposed business functions and defensive considerations
 
@@ -86,6 +87,7 @@ Sources were accessed on 7 December 2026.
 
 - **S-01:** https://rolexbooth.com/ — public business website.
 - **S-02:** https://play.google.com/store/apps/details?id=com.rolexbooth.user — public app listing, app description, support information and developer-provided Data safety declarations.
+- **S-03:** https://novovibe.com/en/uganda/mbarara/lunch-and-dinner/rolex-booth — third-party venue context and business website reference.
 
 ## 8. Conclusion
 
