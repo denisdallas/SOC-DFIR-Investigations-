@@ -35,8 +35,8 @@ The review used ordinary public web pages and public registry information. No co
 |---|---|---|---|
 | PHT-OS-01 | The official website describes Phenom as a Uganda-based tour company offering birding, primate, wildlife and community travel experiences. | [Official About page](https://phenomtoursandtravel.net/about) | High confidence that this is the site's published description; not independent verification of operations. |
 | PHT-OS-02 | The public contact page lists a phone/WhatsApp contact, a business email and Entebbe as the business location. | [Official Contact page](https://phenomtoursandtravel.net/contact) | High confidence that these details are published; contact details can change. |
-| PHT-OS-03 | The contact page presents an enquiry workflow for prospective travellers and describes opening the visitor's email application rather than automatically storing submitted form data. | [Official Contact page](https://phenomtoursandtravel.net/contact) | High confidence as a page observation at review time; this does not establish how every production form, mail provider or downstream system behaves. |
-| PHT-OS-04 | The Uganda Tourism Board's public directory lists PHENOM TOURS AND TRAVEL with licence number UTB/RTT/TO/2026/102600. | [UTB licensed operators directory](https://qasystem.utb.go.ug/display-licenced/tour-operators?page_num=176) | High confidence that the directory displays the entry; the report does not independently validate licence status with the regulator. |
+| PHT-OS-03 | The public contact page lists an enquiry form with travel-planning fields and describes preparing an enquiry email. The page states that this opens the visitor's email application and that data is not stored automatically. | [Official Contact page](https://phenomtoursandtravel.net/contact) | High confidence as a page observation at review time; this does not establish how every production form, mail provider or downstream system behaves. |
+| PHT-OS-04 | The Uganda Tourism Board's public directory lists PHENOM TOURS AND TRAVEL with licence number UTB/RTT/TO/2026/102600. | [UTB licensed operators directory](https://qasystem.utb.go.ug/display-licenced/tour-operators?page_num=172) | High confidence that the directory displays the entry; the report does not independently validate licence status with the regulator. |
 
 ## 4. Exposed business functions and defensive considerations
 
@@ -80,7 +80,7 @@ Sources were accessed on 7 December 2026.
 
 - **S-01:** https://phenomtoursandtravel.net/about — official company description.
 - **S-02:** https://phenomtoursandtravel.net/contact — public contact and enquiry information.
-- **S-03:** https://qasystem.utb.go.ug/display-licenced/tour-operators?page_num=176 — Uganda Tourism Board public directory entry.
+- **S-03:** https://qasystem.utb.go.ug/display-licenced/tour-operators?page_num=172 — Uganda Tourism Board public directory entry.
 
 ## 8. Conclusion
 
