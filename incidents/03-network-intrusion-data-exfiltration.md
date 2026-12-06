@@ -19,7 +19,7 @@ The investigation correlates firewall, DNS, proxy, identity, and server telemetr
 **In-scope assets**
 - Simulated target domain: `rolexbooth.com`
 - Fictional application server: `APP-SRV-03` (`rolexbooth.com` environment)
-- Fictional administrator identity: `svc-maint@rolexbooth.com`
+- Fictional administrator identity: `svc-maint@example.com`
 - Perimeter firewall, DNS resolver, web proxy, and network-flow telemetry
 - Relevant server authentication and application logs
 
@@ -36,7 +36,7 @@ The diagram illustrates the fictional environment and observed investigative pat
 
 ```mermaid
 flowchart LR
-    U["Fictional administrator identity<br/>(svc-maint@rolexbooth.com)"] -->|"Unusual logon event"| A["APP-SRV-03<br/>(rolexbooth.com)"]
+    U["Fictional administrator identity<br/>(svc-maint@example.com)"] -->|"Unusual logon event"| A["APP-SRV-03<br/>(rolexbooth.com)"]
     A -->|"DNS lookup"| D["Internal DNS resolver"]
     D -->|"External example destination resolved"| X["203.0.113.45<br/>Documentation-only IP"]
     A -->|"Repeated outbound sessions<br/>and anomalous volume"| F["Perimeter firewall / proxy"]
@@ -92,7 +92,7 @@ A high outbound byte count is evidence of network transfer volume, not proof of 
 |---|---|---|
 | Target domain | `rolexbooth.com` | Simulated target organization domain |
 | Internal host | `APP-SRV-03` | Fictional application server (`rolexbooth.com`) |
-| Account | `svc-maint@rolexbooth.com` | Fictional administrative/service identity (`rolexbooth.com`) |
+| Account | `svc-maint@example.com` | Fictional administrative/service identity (`rolexbooth.com`) |
 | Domain (egress) | `updates-check.example.net` | Reserved external example domain |
 | IPv4 | `203.0.113.45` | Documentation-only destination |
 | Protocol | `TCP` | Simulated outbound sessions |
